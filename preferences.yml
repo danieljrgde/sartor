@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────────
+# Pipeline preferences
+# Tunable parameters referenced by validators and AI skills.
+# ─────────────────────────────────────────────────────────────
+
+cv:
+  # PDF constraints
+  max_pages: 1
+  max_summary_lines: 3        # rendered lines in PDF
+  max_bullet_lines: 2         # rendered lines per bullet in PDF
+
+  # Bullet-count constraints
+  min_bullets_work_experience: 3   # 3-bullet floor per role
+  exact_bullets_projects: 2        # binary project rule
+
+  # Lexical diversity
+  max_verb_repetitions_global: 2   # same action verb max N times across all bullets
+  allow_verb_repeat_in_same_role: false
+
+  # Retry budget
+  max_validation_attempts: 3
+
+cl:
+  # PDF constraints
+  max_pages: 1
+
+  # Paragraph constraints
+  min_paragraphs: 2           # minimum (validated)
+  target_paragraphs: "3-4"    # guidance for AI tailoring (not enforced by validator)
+
+  # Retry budget
+  max_validation_attempts: 3
