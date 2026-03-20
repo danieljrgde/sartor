@@ -1,0 +1,13 @@
+[project]
+name = "job-search"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "docxtpl>=0.20.2",
+    "jsonschema>=4.23.0",
+    "lxml>=5.3.0",
+    "pymupdf>=1.25.0",
+    "pyyaml>=6.0",
+]

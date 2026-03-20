@@ -1,0 +1,10 @@
+# Virtual environment
+.venv
+
+# Resources
+resources/base-cl-versions/*
+resources/base-cv-versions/*
+resources/media/*
+
+# Job applications
+job-applications/*
