@@ -1,0 +1,52 @@
+% Fit settings: every size that decides how much fits on a page, in one place.
+%
+% Change them in the preamble of main.tex, never here:
+%   \setlength{\pageMarginX}{17bp}
+%   \renewcommand{\plannedPages}{2}
+%
+% The minimum is enforced: a smaller value is raised to it and a
+% "Class resume Warning" is logged. The step is how far the overflow
+% guidelines move a setting at a time.
+
+\RequirePackage{etoolbox}
+
+% \FitSetting{\length}{default}{minimum}
+\newcommand{\FitSetting}[3]{%
+  \newlength{#1}%
+  \setlength{#1}{#2}%
+  \AtEndPreamble{\EnsureMinimum{#1}{#3}}%
+}
+
+\newcommand{\EnsureMinimum}[2]{%
+  \ifdim #1 < #2\relax
+    \ClassWarningNoLine{resume}{\string#1 is below its minimum: using #2}%
+    \setlength{#1}{#2}%
+  \fi
+}
+
+%           setting              default     minimum      step
+
+% Page
+\FitSetting{\pageMarginX}        {18bp}      {14bp}     % 1bp     left and right
+\FitSetting{\pageMarginBottom}   {12bp}      {10bp}     % 1bp
+
+% Line heights (the font sizes never change)
+\FitSetting{\bodyLeading}        {11.6bp}    {11bp}     % 0.2bp   bullets, summary
+\FitSetting{\entryLeading}       {12.25bp}   {11.5bp}   % 0.25bp  entry headings, skills
+
+% Gaps
+\FitSetting{\sectionTopGap}      {4.75bp}    {2.5bp}    % 0.75bp  above a section title
+\FitSetting{\sectionBottomGap}   {6bp}       {4bp}      % 1bp     below a section title
+\FitSetting{\entryBottomGap}     {2.3bp}     {1bp}      % 0.5bp   after an entry
+\FitSetting{\bulletTopGap}       {1.15bp}    {0.5bp}    % 0.25bp  above the first bullet
+\FitSetting{\bulletGap}          {0bp}       {0bp}      % -       between bullets
+\FitSetting{\heroBottomGap}      {3.65bp}    {2bp}      % 0.5bp   below the banner
+
+% Banner (its rows and photo follow its height)
+\FitSetting{\heroHeight}         {80.25bp}   {72.25bp}  % 2bp
+
+% Pages the CV is planned to fill: the fit report checks it.
+\newcommand{\plannedPages}{1}
+
+% The top margin is not a setting: the banner decides where the text starts.
+\AtEndPreamble{\geometry{hmargin=\pageMarginX, bottom=\pageMarginBottom}}

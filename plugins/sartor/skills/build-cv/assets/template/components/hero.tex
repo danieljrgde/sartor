@@ -1,0 +1,85 @@
+% \begin{Hero}[name=..., role=..., photo=...]
+%   \Contact...
+% \end{Hero}
+% Optional: role, photo (a file in assets/; leave it out for no photo)
+%
+% Sizes and positions: theme/layout.tex. The banner height is a fit setting
+% (theme/settings.tex): the rows and the photo follow it. The name is set in
+% capitals.
+% A line wider than the banner allows is logged as a "Class resume Warning".
+
+\RequirePackage{etoolbox}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+
+\pgfkeys{
+  /hero/.cd,
+  name/.store in=\heroName,
+  role/.store in=\heroRole,
+  photo/.store in=\heroPhoto,
+}
+
+\newlength{\heroTextLeft}
+\newlength{\heroTextWidth}
+\newlength{\heroPhotoSize}
+\newlength{\heroNameBaseline}
+\newlength{\heroRoleBaseline}
+\newlength{\heroContactBaseline}
+
+% Where everything goes: the rows and photo follow the banner height, and the
+% text starts after the photo, or in line with the entries below.
+\newcommand{\HeroMeasure}{%
+  \setlength{\heroPhotoSize}{\dimexpr \heroHeight - \heroPhotoInset\relax}%
+  \setlength{\heroNameBaseline}{\heroNameRow\heroHeight}%
+  \setlength{\heroRoleBaseline}{\heroRoleRow\heroHeight}%
+  \setlength{\heroContactBaseline}{\heroContactRow\heroHeight}%
+  \ifdefvoid{\heroPhoto}
+    {\setlength{\heroTextLeft}{\dimexpr 1in + \hoffset + \oddsidemargin + \entryIndent\relax}}
+    {\setlength{\heroTextLeft}{\dimexpr \heroPhotoLeft + \heroPhotoSize + \heroPhotoGap\relax}}%
+  \setlength{\heroTextWidth}{%
+    \dimexpr 1in + \hoffset + \oddsidemargin + \textwidth - \entryIndent - \heroTextLeft\relax}%
+}
+
+% \HeroCheckWidth{what}{font}{text}: warns when the text does not fit the banner.
+\newcommand{\HeroCheckWidth}[3]{%
+  \sbox0{#2#3}%
+  \ifdim\wd0>\heroTextWidth
+    \ClassWarning{resume}{Hero #1 is \the\wd0\space wide but only
+      \the\heroTextWidth\space fits: shorten it or reduce its font}%
+  \fi
+}
+
+\NewDocumentEnvironment{Hero}{O{} +b}{%
+  \pgfqkeys{/hero}{#1}%
+  \hypersetup{pdftitle={\heroName{} - CV}, pdfauthor={\heroName}}%
+  \HeroMeasure
+  \HeroCheckWidth{name}{\heroNameFont}{\MakeUppercase{\heroName}}%
+  \ifdefvoid{\heroRole}{}{\HeroCheckWidth{role}{\heroRoleFont}{\heroRole}}%
+  \ContactsReset
+  \HeroCheckWidth{contact line}{\contactFont}{\ignorespaces#2}%
+  \ContactsReset
+  \begin{tikzpicture}[
+    remember picture,
+    overlay,
+    shift={(current page.north west)},
+    every node/.style={anchor=base west, inner sep=0pt},
+  ]
+    \fill[brand] (0, 0) rectangle (\paperwidth, -\heroHeight);
+    \ifdefvoid{\heroPhoto}{}{%
+      \node[anchor=north west] at (\heroPhotoLeft, -\heroPhotoTop)
+        {\includegraphics[width=\heroPhotoSize]{\heroPhoto}};%
+    }
+    \node[on-brand] at (\heroTextLeft, -\heroNameBaseline)
+      {\heroNameFont\MakeUppercase{\heroName}};
+    \ifdefvoid{\heroRole}{}{%
+      \node[on-brand-muted] at (\heroTextLeft, -\heroRoleBaseline)
+        {\heroRoleFont\heroRole};%
+    }
+    \node[on-brand-muted] at (\heroTextLeft, -\heroContactBaseline)
+      {\contactFont\ignorespaces#2};
+  \end{tikzpicture}%
+  \par
+  % The banner is an overlay, so reserve its space on the page.
+  \vspace{\dimexpr \heroHeight + \heroBottomGap - \topskip
+    - (1in + \voffset + \topmargin + \headheight + \headsep)\relax}%
+}{}
