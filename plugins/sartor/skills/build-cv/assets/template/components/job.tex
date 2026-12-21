@@ -1,0 +1,37 @@
+% \begin{Job}[title=..., company=..., type=..., location=..., dates=...]
+%   \item ...
+% \end{Job}
+% Optional: company, type, location
+
+\RequirePackage{etoolbox}
+\RequirePackage{pgfkeys}
+
+\pgfkeys{
+  /job/.cd,
+  title/.store in=\jobTitle,
+  company/.store in=\jobCompany,
+  type/.store in=\jobType,
+  location/.store in=\jobLocation,
+  dates/.store in=\jobDates,
+}
+
+\newcommand{\JobSeparator}{%
+  \ \makebox[\detailSeparatorWidth]{%
+    \raisebox{\detailSeparatorRaise}{\separatorFont\color{text-muted}·}}\ %
+}
+
+% \JobDetail{color}{\prop}: prints nothing when the prop is missing
+\newcommand{\JobDetail}[2]{%
+  \ifdefvoid{#2}{}{\JobSeparator\textcolor{#1}{#2}}%
+}
+
+\newcommand{\JobHeading}{%
+  \textbf{\jobTitle}%
+  \JobDetail{text}{\jobCompany}%
+  \JobDetail{text-muted}{\jobType}%
+  \JobDetail{text-muted}{\jobLocation}%
+}
+
+\newenvironment{Job}[1][]
+  {\pgfqkeys{/job}{#1}\begin{Entry}{\JobHeading}{\jobDates}}
+  {\end{Entry}}

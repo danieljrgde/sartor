@@ -1,0 +1,39 @@
+% \Contact[icon=..., link=...]{text}
+% Optional: icon, link. Use inside a Hero.
+
+\RequirePackage{accsupp}
+\RequirePackage{etoolbox}
+\RequirePackage{fontawesome5}
+\RequirePackage{pgfkeys}
+
+\pgfkeys{
+  /contact/.cd,
+  icon/.store in=\contactIcon,
+  link/.store in=\contactLink,
+}
+
+% Hide the icon from copy-paste and from software that parses the PDF.
+\newcommand{\ContactIcon}{%
+  \ifdefvoid{\contactIcon}{}{%
+    \BeginAccSupp{method=plain, ActualText={}}\contactIcon\EndAccSupp{}\ \ %
+  }%
+}
+
+% The Hero calls \ContactsReset before its contacts, so the first one gets
+% no separator in front.
+\newtoggle{isFirstContact}
+\newcommand{\ContactsReset}{\global\toggletrue{isFirstContact}}
+
+\newcommand{\ContactSeparator}{%
+  \iftoggle{isFirstContact}
+    {\global\togglefalse{isFirstContact}}
+    {\contactGap}%
+}
+
+\newcommand{\Contact}[2][]{{%
+  \pgfqkeys{/contact}{#1}%
+  \unskip
+  \ContactSeparator
+  \ContactIcon
+  \ifdefvoid{\contactLink}{#2}{\href{\contactLink}{#2}}%
+}}

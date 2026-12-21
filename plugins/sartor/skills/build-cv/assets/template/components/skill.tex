@@ -1,0 +1,25 @@
+% \Skill{category}{items}
+%
+% One paragraph, no table: the category sits in a column \skillLabelWidth wide
+% and the items wrap under themselves. A category wider than the column pushes
+% its items right and logs a "Class resume Warning".
+
+\newcommand{\Skill}[2]{%
+  \par
+  {%
+    \entryFont
+    \sbox0{\textbf{#1}}%
+    \hangindent=\dimexpr \entryIndent + \skillLabelWidth\relax
+    \hangafter=1
+    \hspace*{\entryIndent}%
+    \ifdim\wd0 < \skillLabelWidth
+      \makebox[\skillLabelWidth][l]{\usebox0}%
+    \else
+      \ClassWarning{resume}{Skill category wider than \string\skillLabelWidth:
+        widen the column or shorten the category}%
+      \usebox0\ %
+    \fi
+    {\bodyFont\color{text-muted}\ignorespaces#2}%
+    \par
+  }%
+}

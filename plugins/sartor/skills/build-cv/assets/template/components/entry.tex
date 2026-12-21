@@ -1,0 +1,47 @@
+% Building blocks shared by the other components.
+%
+% \EntryRow{heading}{dates}
+%
+% \begin{Entry}{heading}{dates}
+%   \item ...
+% \end{Entry}
+%
+% When a heading and its dates do not fit on one line, the dates move to the
+% next line, right-aligned, and a "Class resume Warning" is logged.
+
+\RequirePackage{enumitem}
+
+\newlist{entryList}{itemize}{1}
+\setlist[entryList]{
+  label=\textbullet,
+  align=left,
+  leftmargin=\bulletIndent,
+  rightmargin=\entryIndent,
+  labelwidth=\bulletWidth,
+  labelsep=\bulletSep,
+  nosep,
+  itemsep=\bulletGap,
+  topsep=\bulletTopGap,
+  beginpenalty=10000, % keep the heading with its first bullet
+}
+
+\newcommand{\EntryRow}[2]{%
+  \par
+  {%
+    \entryFont
+    \sbox0{#1}%
+    \sbox2{\textcolor{text-muted}{\textit{#2}}}%
+    \hspace*{\entryIndent}\usebox0%
+    \ifdim\dimexpr \wd0 + \wd2 + \entryMinGap + \entryIndent + \entryIndent\relax > \linewidth
+      \ClassWarning{resume}{Entry heading and dates do not fit on one line:
+        the dates were moved to the next line}%
+      \par\leavevmode
+    \fi
+    \hfill\usebox2\hspace*{\entryIndent}%
+    \par
+  }%
+}
+
+\newenvironment{Entry}[2]
+  {\EntryRow{#1}{#2}\bodyFont\begin{entryList}}
+  {\end{entryList}\addvspace{\entryBottomGap}}

@@ -1,0 +1,19 @@
+% \Degree[school=..., name=..., dates=...]
+
+\RequirePackage{pgfkeys}
+
+\pgfkeys{
+  /degree/.cd,
+  school/.store in=\degreeSchool,
+  name/.store in=\degreeName,
+  dates/.store in=\degreeDates,
+}
+
+\newcommand{\DegreeHeading}{%
+  \textbf{\degreeSchool} \textcolor{text-muted}{| \degreeName}%
+}
+
+\newcommand{\Degree}[1][]{{%
+  \pgfqkeys{/degree}{#1}%
+  \EntryRow{\DegreeHeading}{\degreeDates}%
+}}
