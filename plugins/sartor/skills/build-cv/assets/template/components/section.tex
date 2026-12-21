@@ -1,0 +1,15 @@
+% \Section{title}
+% The title is set in capitals: write it in normal case.
+
+\newcommand{\SectionDivider}{%
+  \rlap{\raisebox{-\sectionRuleDepth}[0pt][0pt]{%
+    \color{divider}\rule{\linewidth}{\sectionRuleWidth}}}%
+}
+
+\newcommand{\Section}[1]{%
+  \par
+  \addvspace{\sectionTopGap}%
+  {\sectionFont\color{brand}\leavevmode\SectionDivider\MakeUppercase{#1}\par}%
+  \nobreak
+  \vspace{\sectionBottomGap}%
+}

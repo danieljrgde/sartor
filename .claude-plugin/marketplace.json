@@ -1,0 +1,17 @@
+{
+  "name": "sartor",
+  "owner": {
+    "name": "danieljrgde"
+  },
+  "metadata": {
+    "description": "Tailored CVs from a job posting: job research, then a compiled PDF."
+  },
+  "plugins": [
+    {
+      "name": "sartor",
+      "source": "./plugins/sartor",
+      "description": "Builds the applicant's experience archive, analyzes a job posting, and builds a CV tailored to it as a PDF from that archive.",
+      "version": "0.1.0"
+    }
+  ]
+}

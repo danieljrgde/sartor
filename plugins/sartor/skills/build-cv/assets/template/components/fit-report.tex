@@ -1,0 +1,32 @@
+% Writes how the page is filled to the log at the end of every run:
+%
+%   Resume fit: 1 page, 1 planned
+%   Resume fit: 23.9bp free at the bottom of page 1 (about 2.1 lines)
+%   Resume fit: 8 keywords
+%
+% When the CV runs past \plannedPages, a "Class resume Warning" is logged
+% instead of the free space, with how many lines spilled onto the last page.
+
+\newcommand{\pageFree}{\dimeval{\pagegoal - \pagetotal - \pagedepth}}
+\newcommand{\pageUsed}{\dimeval{\pagetotal + \pagedepth}}
+
+% \inBp{length}, \inLines{length}: a length as a number, rounded to 0.1
+\newcommand{\inBp}[1]{\fpeval{round(#1 / 1bp, 1)}}
+\newcommand{\inLines}[1]{\fpeval{round(#1 / \bodyLeading, 1)}}
+
+\newcommand{\FitReport}{%
+  \par
+  \penalty0 % let TeX move the last lines onto the page before measuring
+  \typeout{Resume fit: \thepage\space page(s), \plannedPages\space planned}%
+  \ifnum \value{page} > \plannedPages\relax
+    \ClassWarningNoLine{resume}{The CV runs to \thepage\space pages, but
+      \plannedPages\space are planned: \inLines{\pageUsed} lines spilled onto
+      page \thepage}%
+  \else
+    \typeout{Resume fit: \inBp{\pageFree}bp free at the bottom of page
+      \thepage\space (about \inLines{\pageFree} lines)}%
+  \fi
+  \typeout{Resume fit: \arabic{keywords} keywords}%
+}
+
+\AtEndDocument{\FitReport}
