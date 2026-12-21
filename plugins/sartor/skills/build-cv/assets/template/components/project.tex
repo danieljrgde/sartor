@@ -1,0 +1,24 @@
+% \begin{Project}[title=..., link=..., dates=...]
+%   \item ...
+% \end{Project}
+% Optional: link
+
+\RequirePackage{etoolbox}
+\RequirePackage{pgfkeys}
+
+\pgfkeys{
+  /project/.cd,
+  title/.store in=\projectTitle,
+  link/.store in=\projectLink,
+  dates/.store in=\projectDates,
+}
+
+\newcommand{\ProjectHeading}{%
+  \ifdefvoid{\projectLink}
+    {\projectTitle}
+    {\href{\projectLink}{\projectTitle}}%
+}
+
+\newenvironment{Project}[1][]
+  {\pgfqkeys{/project}{#1}\begin{Entry}{\textbf{\ProjectHeading}}{\projectDates}}
+  {\end{Entry}}

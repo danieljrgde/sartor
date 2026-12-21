@@ -1,0 +1,56 @@
+% The fixed sizes of the template, in bp (1/72 in, what Word calls pt).
+% Margins, line heights, gaps, and the banner height are fit settings:
+% see theme/settings.tex.
+
+% Page --------------------------------------------------------------------
+
+\RequirePackage[top=24bp, noheadfoot]{geometry}
+
+% Hero banner (all positions measured from the top-left corner of the page) -
+
+% Text rows, as a share of the banner height, so they move with it.
+\newcommand{\heroNameRow}{0.3838}
+\newcommand{\heroRoleRow}{0.6330}
+\newcommand{\heroContactRow}{0.8548}
+
+\newcommand{\heroPhotoLeft}{7.5bp}
+\newcommand{\heroPhotoTop}{3.3bp}
+\newcommand{\heroPhotoInset}{7.5bp}     % banner height minus photo size
+\newcommand{\heroPhotoGap}{10.55bp}     % between the photo and the text
+\newcommand{\contactGap}{\ \ |\ \ }     % between two contacts
+
+% Sections ----------------------------------------------------------------
+
+\newcommand{\sectionRuleDepth}{4.9bp}   % how far below the title the rule sits
+\newcommand{\sectionRuleWidth}{1bp}
+
+% Entries (jobs, projects, degrees, skills) -------------------------------
+
+\newcommand{\entryIndent}{4.5bp}        % left and right inset of every entry
+\newcommand{\entryMinGap}{12bp}         % least space between a heading and its dates
+\newcommand{\bulletIndent}{18bp}        % from margin to bullet text
+\newcommand{\bulletWidth}{4.7bp}
+\newcommand{\bulletSep}{4.3bp}          % between bullet and text
+\newcommand{\skillLabelWidth}{81bp}     % column of skill categories
+\newcommand{\detailSeparatorWidth}{5bp} % the "·" between job details
+\newcommand{\detailSeparatorRaise}{1.1bp}
+
+% Paragraphs --------------------------------------------------------------
+
+\pagestyle{empty}
+\raggedbottom
+\frenchspacing
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{11.5bp}
+
+% Keep line heights constant, whatever a line contains.
+\setlength{\lineskiplimit}{-\maxdimen}
+
+% Never hyphenate: stretch the spaces instead. Hyphens split keywords,
+% which ATS parsers then fail to match.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=9999
+\emergencystretch=3em

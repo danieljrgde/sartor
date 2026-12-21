@@ -1,0 +1,28 @@
+\RequirePackage{fontspec}
+
+% Spaces may stretch but never shrink, and letters are never joined ("ti",
+% "fi"): ligatures can come out of the PDF as one odd character, which breaks
+% keyword matching in ATS parsers.
+\defaultfontfeatures{Ligatures={TeX, NoCommon}, WordSpace={1, 1, 0}}
+
+% Carlito is a free font with the same letter widths as Calibri. If neither
+% is installed, the TeX default (Latin Modern) is used and a warning is logged.
+\IfFontExistsTF{Calibri}
+  {\setmainfont{Calibri}}
+  {\IfFontExistsTF{Carlito}
+    {\setmainfont{Carlito}}
+    {\ClassWarning{resume}{Neither Calibri nor Carlito is installed:
+      using Latin Modern, so the layout will differ}}}
+
+% \setfont{size}{line height}
+% The body and entry line heights are fit settings (theme/settings.tex).
+\newcommand{\setfont}[2]{\fontsize{#1}{#2}\selectfont}
+
+\newcommand{\heroNameFont}{\setfont{22bp}{22bp}\bfseries}
+\newcommand{\heroRoleFont}{\setfont{15bp}{15bp}}
+\newcommand{\contactFont}{\setfont{9bp}{9bp}}
+\newcommand{\sectionFont}{\setfont{12bp}{12.25bp}\bfseries}
+\newcommand{\entryFont}{\setfont{10bp}{\entryLeading}}
+\newcommand{\bodyFont}{\setfont{9.5bp}{\bodyLeading}}
+\newcommand{\separatorFont}{\setfont{6.5bp}{6.5bp}}
+\newcommand{\keywordFont}{\bfseries}  % \kw{...}; empty for plain keywords

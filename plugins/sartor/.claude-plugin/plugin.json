@@ -1,0 +1,9 @@
+{
+  "name": "sartor",
+  "version": "0.1.0",
+  "description": "Builds the applicant's experience archive, analyzes a job posting, and builds a CV tailored to it as a PDF from that archive.",
+  "author": {
+    "name": "danieljrgde"
+  },
+  "keywords": ["cv", "resume", "job-application", "latex"]
+}

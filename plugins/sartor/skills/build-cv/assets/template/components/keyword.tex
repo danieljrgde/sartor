@@ -1,0 +1,10 @@
+% \kw{text}
+% A keyword or key result, set in \keywordFont (bold) and counted for the
+% fit report. Use it inside bullets and the summary.
+
+\newcounter{keywords}
+
+\newcommand{\kw}[1]{%
+  \stepcounter{keywords}%
+  {\keywordFont #1}%
+}
