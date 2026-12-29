@@ -10,8 +10,9 @@ One short message, optional:
 
 > Before the questions: do you have anything I can read about this? For
 > example a project report, slides, the code (a folder or repository), a paper
-> or thesis, a performance review, the job description you were hired on, or
-> an old CV entry. Anything works; nothing is fine too.
+> or thesis, a performance review, the job description you were hired on, a
+> transcript or certificate, or an old CV entry. Add it here now, before we
+> talk: it makes the interview shorter. Nothing is fine too.
 
 ## What each source gives
 
@@ -24,6 +25,7 @@ One short message, optional:
 | Performance review, recommendation | Outcomes others credited them with, scope, feedback | Paraphrase; never copy someone else's words into the file as the applicant's claim |
 | Job description of the role held | The intended scope and team | What was planned is not what was done; confirm each item |
 | Old CV, LinkedIn | The timeline, titles, claims to verify | Earlier CVs may round up attribution or numbers; confirm before reusing |
+| Transcript, diploma, certificate | Official names, dates, grades and their scale | Translated degree names; keep the original |
 | Public links (articles, product pages, talks) | Scale, adoption, dates, the organization's description | Marketing figures for the whole product, not the applicant's part |
 
 ## Reading a code repository

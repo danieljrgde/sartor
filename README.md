@@ -1,8 +1,8 @@
 # Sartor
 
 A Claude plugin that turns a job posting into a CV tailored to it. Paste a job
-description or a link, answer a few questions, and get a one-page PDF back in
-the chat.
+description or a link, answer a few questions, and get back, in the chat, a
+one-page PDF along with the job report and the plan behind the CV.
 
 Every claim on the CV comes from your own experience files (your *archive*):
 Sartor reorders, reframes, and cuts, but never invents a skill, a number, or a
@@ -26,7 +26,9 @@ title.
 │                     │                            │
 └─────────────────────┼────────────────────────────┘
                       ▼
-             <First> <Last> CV <Company>.pdf
+   <First> <Last> CV <Company>.pdf      the CV
+   <Company> CV plan.md                 why each choice was made
+   <Company> job report.md              what the role needs
 ```
 
 1. **The job first.** `analyze-job` reads the posting closely, before looking at
@@ -42,7 +44,12 @@ title.
    and a warning if the fit is poor.
 4. **The CV.** Written straight into a LaTeX template, compiled with XeLaTeX,
    fitted to the page, checked for keyword coverage and text-layer problems, and
-   sent as a PDF.
+   sent as a PDF, with two companion files:
+   - **the job report**: what the role needs, the keywords, how the CV should
+     read, and who you are competing with;
+   - **the plan**: how your evidence maps to each priority, the hard filters
+     you meet, your differentiators, what each bullet is meant to prove, and
+     what was left out or cut, and why.
 5. **The archive grows.** Anything new you said (a number, a confirmed skill, a
    task) is offered back into your files, so the next CV doesn't ask again.
 
@@ -53,7 +60,7 @@ title.
 | `sartor` | Runs the whole chain: job report, then CV | You paste a job posting or link, or ask for a CV for a job |
 | `analyze-job` | Writes the job report only | You want the analysis without a CV |
 | `build-cv` | Builds the CV from an existing report | You already have a report |
-| `add-experience` | Interviews you about one experience and writes its archive file | You want to add or deepen a job, project, thesis, or course |
+| `add-experience` | Interviews you about one experience, by voice or in writing, and writes its archive file | You want to add or deepen a job, project, degree, publication, award, or course |
 
 ## Install
 
@@ -111,13 +118,29 @@ a fact that isn't in the archive can't reach a CV.
 - **In Claude Code:** keep them in a folder and tell Sartor where; it edits them
   in place after you agree.
 
-The best way to build it is `add-experience`, one experience at a time. It asks
-for sources first (reports, code, slides, papers, reviews), reads them, then
-interviews you in short rounds on what you did, with what, at what scale, and
-with what result, and writes one Markdown file per experience. The format is in
-[`experience-template.md`](plugins/sartor/skills/add-experience/references/experience-template.md):
-facts rather than CV wording, every number with its comparator, your actual
-part in the work, what is confidential, and what is still unknown.
+The best way to build it is `add-experience`, one experience at a time:
+
+1. In a text chat, say which experience you want to add and attach what you have
+   (reports, code, slides, papers, reviews, certificates).
+2. Claude reads it all and posts an interview sheet: what it knows, and what it
+   will ask.
+3. Tap the voice icon in the same chat and say "start", or answer in writing. It
+   goes from the general to the detailed: facts, context, everything you worked
+   on, each piece in depth, how you worked, and everything around it.
+4. Go back to text and say "write the file". Check the names and numbers it lists,
+   then add the file to your archive.
+
+The result is long on purpose: it is what every future CV searches. Every topic
+has an answer, even if it is `no`, `unknown`, or `not asked`, so nothing has to
+be guessed later. The format is in
+[`experience-template.md`](plugins/sartor/skills/add-experience/references/experience-template.md),
+with a [finished example](plugins/sartor/skills/add-experience/references/example-experience.md).
+
+One more file, `profile.md`, holds what must be the same on every CV: contact
+details, official titles and dates, degrees, confirmed skills, which clients may
+be named, and preferences such as the photo. The first CV drafts it for you;
+check the lines marked "to confirm" and add it to your archive. The format is in
+[`profile-template.md`](plugins/sartor/skills/build-cv/references/profile-template.md).
 
 Start with your two most recent roles and anything substantial that isn't on
 your current CV (a thesis, a side project).
@@ -140,10 +163,11 @@ https://www.linkedin.com/jobs/view/1234567890
 Just analyze this posting, no CV: <posting>
 ```
 
-After the PDF arrives you can ask for changes ("lead with the thesis",
+After the files arrive you can ask for changes ("lead with the thesis",
 "drop the projects section", "make the summary bolder"). Sartor edits the
-LaTeX, recompiles, and sends a new PDF; changes can reorder, reword, or cut, never
-invent.
+LaTeX, recompiles, and sends a new PDF (and the plan again if the change altered
+it); changes can reorder, reword, or cut, never invent. The plan is the best
+place to see why something is or isn't on the CV before asking.
 
 If a link won't load (LinkedIn often needs a login), Sartor says so and asks you
 to paste the text.
@@ -160,10 +184,17 @@ to paste the text.
   your experience, so the analysis isn't bent toward what you happen to have.
 - **The posting is the evidence.** No web research: the report works from the
   posting itself plus general knowledge, marked as inferred.
+- **Readable first.** Every bullet starts as one plain sentence (what was needed,
+  what you did, what changed) and must make sense to a stranger at first read.
+  Keywords and numbers go in only where the sentence still reads naturally.
+- **Native, not translated.** Each CV follows the conventions of its language and
+  country, and keeps the English terms people there use at work.
 - **Ask once.** One round of questions per CV, the ones that change it most
   first.
-- **Beat the median applicant.** The summary and the first bullet of your latest
-  role carry what sets you apart, not a career history.
+- **Fewer, stronger bullets.** Each one has to prove something the job asks for.
+  A page with some white space beats one filled with weak bullets.
+- **Beat the median applicant.** The summary and the first bullet of the first
+  job on the page carry what sets you apart, not a career history.
 
 ## Customizing
 
@@ -172,11 +203,15 @@ to paste the text.
 | The CV's look (layout, fonts, colors) | `build-cv/assets/template/` (`resume.cls`, `theme/`, `components/`) |
 | How much fits on a page | `build-cv/assets/template/theme/settings.tex` (defaults and minimums) |
 | Bullet, summary, skills, and bold rules | `build-cv/references/writing-guide.md` |
+| How a CV reads in each language, and which terms stay in English | `build-cv/references/language-conventions.md` |
 | Worked examples of the rules | `build-cv/references/examples.md` |
-| How the page is fitted when it overflows | `build-cv/references/overflow-guidelines.md` |
+| How the page is fitted (which setting gives way first) | `build-cv/scripts/fit_page.py` |
+| What is checked automatically, and the limits | `build-cv/scripts/check_cv.py` |
 | What the job report contains | `analyze-job/references/report-template.md` |
 | How emphasis and vocabulary are judged | `analyze-job/references/emphasis-and-wording.md` |
-| The archive file format and interview | `add-experience/references/` |
+| The archive file format (the check follows it) | `add-experience/references/experience-template.md` |
+| How the interview runs | `add-experience/references/interview-guide.md` |
+| What it asks, by kind of role and experience | `add-experience/references/question-bank.md` |
 
 All paths are under `plugins/sartor/skills/`. The template's `sections/*.tex`
 hold fictional placeholder content ("Alex Martin"); the skill replaces all of it.
@@ -193,12 +228,15 @@ plugins/sartor/
     analyze-job/              job report
       references/             report template, emphasis rubric, example report
     build-cv/                 the CV
-      references/             writing guide, examples, LaTeX guide, overflow guide
-      scripts/check_cv.py     page count, keyword coverage, ATS text-layer checks
+      references/             writing, language, and LaTeX guides, examples
+      scripts/fit_page.py     finds the loosest layout that fits the page
+      scripts/check_cv.py     lengths, keywords, bold, plan, profile, ATS checks
       assets/template/        the LaTeX résumé class and sections
       assets/vendor/          bundled Font Awesome 5
     add-experience/           archive interviews
-      references/             file template, interview guide, sources guide
+      references/             file template and example, interview guide, question
+                              bank, sources guide
+      scripts/check_experience.py  finds gaps and ambiguity in an archive file
 ```
 
 ## Limitations

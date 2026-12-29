@@ -75,8 +75,8 @@ Examples of conflicts and how they usually resolve:
 | Dimension | Specialist | Standard | Plain |
 |---|---|---|---|
 | Jargon | Expected; precise field terms read as competence | Common industry terms only | Translate into outcomes; keep JD-named tools |
-| Bullet complexity | Dense, several technical ideas per bullet is fine | One main idea per bullet, a technical detail or two | Short, one idea, readable by a non-specialist |
-| Density | Medium-high or telegraphic | Medium | Fuller sentences, fewer per role |
+| Bullet complexity | One idea with its method and validation, in precise terms | One main idea per bullet, a technical detail or two | Short, one idea, readable by a non-specialist |
+| Density | Medium-high | Medium | Fuller sentences, fewer per role |
 
 ## Who reads first
 
@@ -94,6 +94,10 @@ traditional French company (industrial, SME, public-adjacent) expects fuller
 sentences, one or two natural numbers per role, and ownership and stakeholder
 outcomes before methods: a telegraphic, number-dense CV reads there as *trop
 commercial*.
+
+Density is how much detail a bullet carries, never how compressed its grammar
+is: at every setting, a bullet is a sentence the reader understands at first
+read.
 
 ## Working style (related, but separate)
 

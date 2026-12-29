@@ -1,324 +1,214 @@
 # Writing guide
 
-How to turn the report and the applicant's files into CV content. The report says
-what this role needs and how the CV should read; this guide says how to write it.
-Where the two differ, the report wins, because it is specific to the role.
-`examples.md` shows the rules applied to the same raw material under different
-reports; read it before drafting.
+How to turn the report and the applicant's files into CV content. The report
+wins where the two differ, because it is specific to the role. Read
+`examples.md` and `language-conventions.md` too before drafting.
 
-## What to take from the report
-
-| Report part | Used for |
-|---|---|
-| Header: role archetype, outcome language | The hero role line, the summary, the vocabulary of results |
-| Header: hard filters | The fit check before writing, and which filters the CV must make visible (years in the summary, degree, languages) |
-| CV strategy: Foreground / cut | Which experience goes first, and what to drop |
-| CV strategy: Must appear in a bullet doing real work | Keywords that need a bullet that proves them, not only a skills-list entry |
-| CV strategy: Biggest risk | What to check the finished CV against |
-| What the role needs: summary and priorities P1-P5 | What the bullets must prove, in order of importance |
-| Priorities: Strong / Weak evidence | Which of the applicant's experiences count, and how to frame them |
-| Hard-skills table (K IDs) | Keywords and their exact wordings ("Also written as") |
-| CV strategy: Emphasis | What each bullet leads with |
-| CV strategy: Vocabulary; Emphasis and wording: jargon and complexity | How technical and dense the wording can be |
-| CV strategy: Calibration | CV language, kind and number of figures, bullet length |
-| Emphasis and wording: Level signals | Scope words: what to claim, what would oversell or undersell |
-| Competition: differentiators D1... | What to make prominent, if the applicant has it |
-| Competition: archive-audit prompts | Questions to run against the applicant's files to find hidden evidence |
+**When rules pull against each other, in this order:** the truth rules in
+`SKILL.md`, then a bullet the reader understands at first read, then the rest.
 
 ## Choosing the material
 
-**Build from the archive, not from an old CV.** An existing CV in the files is
-one source among many, a subset of what the applicant has done, written for
-another role. Don't edit it into shape. For every application, ask: is there
-something in the files that is not on the old CV and proves this role's
-priorities better than something that is? The answer is often yes: a thesis, a
-side project, a course with real output, a forgotten task inside a job.
+**Build from the archive, not from an old CV.** An old CV is one source among
+many, written for another role. For every application, ask: do the files hold
+something that proves this role's priorities better than what the old CV shows?
+Often they do: a thesis, a side project, a forgotten task inside a job.
 
-**Sort every item by fit** before writing any bullet:
+**Sort every item by fit:**
 
-- **Direct fit:** same domain, same stack, same outcome language as the role.
-  Most space, the differentiator bullets, results up front.
-- **Adjacent fit:** a transferable method or skill in a different domain.
-  **When the domain is wrong, make the method visible:** lead with the method
-  (the statistics, the engineering, the validation) and keep the domain in the
-  background. A carbon-accounting pipeline and a trading-data pipeline can rest
-  on the same method; the bullet should show the method.
-- **Tangential:** some keyword overlap, weak story. Include only to keep the
-  timeline whole, with the minimum bullets, leaning on transferable skills only.
+- **Direct:** same domain, stack, and kind of result as the role. Most space.
+- **Adjacent:** a method or skill that transfers from another domain. Lead with
+  the method (the statistics, the engineering, the validation) and keep the
+  domain in the background.
+- **Tangential:** little in common. Only what the timeline needs.
 
-**Know each entry's ceiling.** A role in the wrong domain has a limit that better
-writing can't raise. Write the best honest bullets within it and let the
-stronger entries do the selling; never invent relevance.
+**Fewer, stronger bullets.** A bullet earns its place by proving a priority, a
+Must have, or a differentiator, better than the bullets already there. The
+reader remembers the average, so a weak bullet costs more than a white line.
 
-## Page plan
+- One page holds about 18 bullets with three degrees and three skill lines.
+  That is a ceiling; 12 to 16 good ones make a complete CV, if the strongest
+  are told in full. Never add a weak bullet or project to fill the page.
+- The most relevant role gets three to five bullets, the others one to three.
+  A job with nothing relevant keeps one, so the timeline has no gap.
+- What the report says to cut or compress gets one or two bullets however
+  recent it is, and no project.
+- One page by default. Two only when the report's seniority is senior (about 8+
+  years, or a senior, lead, staff, principal, or manager title) and strong
+  material fills more than a page and a half.
 
-- One page by default. Two pages only when the report's seniority is senior
-  (about 8+ years, or senior, lead, staff, principal, manager) and the relevant
-  material clearly fills more than a page and a half. Never a second page that
-  is less than half full.
-- Budget: one page of this template holds about 16-20 bullets of one to two
-  lines, plus three degrees and three skill lines.
-- Fill the page. If more than about 8% of the page height is empty at the bottom,
-  add the next most relevant bullet or project rather than leaving space ("Resume
-  fit: free" in the log says how much is left). When the relevant material runs
-  out, spread the page with modest settings (see the latex guide) instead of adding bullets that serve no priority. Tailoring
-  usually removes material, so expect to need the applicant's answers in step 4
-  to fill a page well.
+**Two kinds of bullet.** A **differentiator** is rare, hard, or top-priority
+work that most applicants for this role can't claim. A **proof of competence**
+is what the role expects of everyone: necessary, never the selling point. Aim
+for two differentiators in the lead role (the first job on the page), one of
+them first, and four in the whole CV. If the files don't hold that many, say so
+in the plan; never dress up a proof of competence.
 
-## Section order
+## Order of the page
 
-The template order is: hero, summary, work experience, projects, education,
-skills. Change it only for a reason:
+Hero, summary, work experience, projects, education, skills. Change it only for
+a reason:
 
-- Projects go above work experience when they prove the top priorities better
-  than any job does (common early in a career or when changing field).
-- Drop the projects section when no project covers a priority, a must-have, or a
-  differentiator that the jobs don't already cover.
-- Education goes above work experience only for students and recent graduates,
-  or when the report says the degree is a key filter.
-- Skills stay last; they support the bullets, they don't replace them.
+- **The relevant jobs are the older ones:** when the report foregrounds earlier
+  jobs and the latest are in another field, split work experience in two
+  sections, the relevant one first, each named for what it holds ("Quantitative
+  Finance Experience", "Machine Learning Experience") and in reverse
+  chronological order. Every job appears once, with its real dates and type.
+  The latest job no longer comes first, so do it only when the older jobs
+  clearly prove a top priority better, never to hide a gap, and say so when
+  delivering. Both sections go in `work-experience.tex`.
+- **Projects first** when they prove the top priorities better than any job.
+  No projects section when no project earns its place.
+- **Education first** only for students and recent graduates, or when the
+  report makes the degree a key filter.
 
-## Hero
+Inside a section, reverse chronological order. Inside an entry, the bullet most
+relevant to this role comes first. The first bullet of the lead role is the
+most-read line after the summary: the strongest differentiator there that
+states a result.
 
-- Name and contact details as in the applicant's files. The template's hero is
-  a fictional placeholder; if the files have no contact details, ask for them.
-- Role line: a short, true headline for the applicant that matches the target
-  role, using the posting's wording where it truthfully describes the applicant
-  (for example "Data Scientist" for someone whose work was data science under
-  another title). Never a title the applicant can't defend, and never the exact
-  posting title if it overstates their level.
-- Photo: use one only if the applicant's files include a photo of them, and
-  the report's language and market don't point to a market where photos are
-  unusual (United States, United Kingdom, Ireland, Canada, Australia). Copy it
-  into `assets/` in the build folder and add `photo=<file name without
-  extension>` to the hero. Otherwise, no photo.
+## Writing a bullet
 
-## Summary
+A bullet is a sentence someone reads once, in a few seconds, knowing nothing
+about the applicant's work.
 
-The summary is an argument for why the applicant is not the median applicant,
-not a career history. Two or three sentences, at most 45 words, no first person.
+1. **The message.** In `plan.md`, one plain sentence, as the applicant would
+   tell a friend who works elsewhere: what was needed, what they did, what
+   changed because of it (STAR in one breath).
+2. **The bullet.** The message in CV wording, in the CV's language and form
+   (`language-conventions.md`). Still a sentence, with the words that connect
+   its parts: "so that", "which", "by", "because".
+3. **Keywords and numbers,** only where the sentence still reads naturally. Each
+   item in the report's "Must appear" gets a bullet if there is evidence, in the
+   posting's own word when that is the natural name for the thing.
+   Never an adjective or a clause added just to hold a keyword ("an AI-enabled
+   pipeline"): the skills section can hold it. No keyword in more than three
+   bullets, not even the main one.
+4. **The cold read.** Can a stranger say what was done, what it was for, and
+   what came of it? If not, write it again from the message; don't patch it.
 
-- **Sentence 1, the credibility marker:** who the applicant is in the role's
-  terms (the report's archetype), accurate years of experience worked out from
-  the dates in the files, the domain, a scale or brand anchor, and the posting's
-  main keyword.
-- **Sentence 2, the differentiators:** the differentiation vector from the
-  plan, the one or two rare or hard things from the files that set the
-  applicant apart from the median applicant, in the report's outcome language.
-- **Sentence 3 (optional):** what the applicant wants to do in this role.
-- Follow the report's Tone: **safe** puts credentials and proven outcomes first;
-  **bold** opens with the differentiating claim.
-- It must not claim anything the bullets below don't prove.
-- Banned: passionate, results-driven, dynamic, experienced professional, proven
-  track record, team player, self-motivated, go-getter, synergies, hit the
-  ground running, thrives in, demonstrated ability to, highly motivated,
-  detail-oriented, strong communicator, out-of-the-box thinker. Each stands in
-  for a concrete fact: write the fact instead.
+What it must have:
 
-## Work experience and projects
+- **One idea,** and a purpose for every tool or method it names. At most about
+  three tools and two figures.
+- **A result:** a number when the files have one, otherwise what changed:
+  adopted by the team, replaced the manual process, used in production. "The
+  first of its kind" is not a result; who can now do what is.
+- **Nothing only an insider understands:** a test's abbreviation, an internal
+  name, a comparison with something never introduced. Explain it in three or
+  four words, or drop it.
+- **Numbers from the files or the answers,** of the kind the report asks for,
+  with "about" (~) kept when the source is approximate, and each with something
+  to compare it to: a baseline ("from 450 to 250 ms"), a scale, or a time window
+  ("a day"). No comparator in the files: ask, or drop the number.
+- **A verb that matches what was done.** Owned: accountable for the outcome.
+  Led: others worked under their direction. Built, shipped, implemented: did it
+  themselves. Contributed to: one of several. Supported: helped whoever drove
+  it. When unsure, one step down, and never above the report's level signals.
+- **Its own opening:** no verb or action noun opens two bullets of one entry, or
+  more than two on the CV.
 
-- Reverse chronological within each section. Keep every job title, employer,
-  type, location, and date exactly as in the files.
-- Bullets per entry follow relevance and recency: the most relevant recent role
-  gets the most (three to five); older or less relevant roles get one to three.
-  A job with nothing relevant still appears, with one or two bullets, so the
-  timeline has no gap.
-- Inside an entry, order bullets by relevance to this role, not by date or
-  size: the bullet that best proves P1 or the top differentiator comes first.
-- The first bullet of the most recent role is the most-read line on the page
-  after the summary. Put the strongest differentiator the applicant has there,
-  if that role has one.
+**Emphasis and vocabulary come from the report.** Methods-led: the method, how
+it was validated, the result. Application-led: what was built, with what, how
+it performed in use. Results-led: the outcome, then a few words on how.
+Specialist vocabulary uses precise terms unexplained; Standard, common industry
+terms; Plain, what the technique achieved, with only the tools the posting
+names.
 
-### Job titles
+**Length: one line, or one and a half to two.** A line holds about 130
+characters, so up to about 125, or about 200 to 255. The bullets that prove a top
+priority usually deserve two: before settling for one line, look in the files for
+what a stranger would ask next (the scale, that they did it alone, who used it,
+what it replaced, what changed). The others get one. When a draft falls in
+between:
 
-Background checks and reference calls confirm the employer and dates; some also
-confirm the title, from HR records. So the official title stays, word for
-word, and is what a check would find.
+1. cut it to one line, keeping the result and the words that make it a sentence;
+2. or go past the middle of the second line with a new fact, not more words:
+   what it was for, who used it, what changed;
+3. or leave it short, for one bullet on the page at most. Padding is worse than
+   a short line, but 1 or 2 almost always works.
 
-- When the official title hides the function (a grade such as "Associate" or
-  "Analyst II", a generic "Consultant", an internal name), add a functional
-  label in brackets after it, for what the files show the applicant did:
-  "Associate (Data Engineering)", "Consultant (Machine Learning)". It helps the
-  reader and the parser without changing the title.
-- The label names the function, never a higher level: no "(Lead ...)" or
-  "(Senior ...)" the title doesn't have.
-- Skip the label when the title already says the function, and for a
-  traditional French company unless the title is actually misleading.
-- Translate a title into the CV's language only to its standard equivalent;
-  if there is none, keep the original.
-- The hero role line is where the applicant is positioned for the target role;
-  the job entries record what they were called.
+**No padding.** Delete each ending and ask what the reader no longer knows. If
+nothing, it stays deleted: a clause that restates the one before, a qualifier
+already assumed, an empty intensifier.
 
-### Differentiator or proof of competence
+## Bold
 
-Type every planned bullet before writing it:
+Bold marks **the posting's keywords and nothing else**: never a number, a
+result, a volume, or a phrase that only sounds important.
 
-- **Differentiator:** rare, hard, or top-priority work that most applicants
-  for this role can't credibly claim; it serves a differentiator or a top
-  priority with strong evidence by the report's definitions.
-- **Proof of competence:** the table stakes the role expects. Necessary, never
-  the selling point.
+- Go through the Must have and Nice to have rows of the report's hard-skills
+  table. Bold each keyword a bullet proves, once, in the bullet that proves it
+  best, preferring the entries the report foregrounds. Only the keyword itself:
+  `\kw{RAG}`, not `\kw{a RAG prototype}`.
+- At most two in a bullet, about 6 to 12 on a page; with Plain vocabulary or a
+  French or descriptive market, 3 to 5. Never fill up with other phrases.
+- Bullets only: not the summary, hero, headings, or skills.
 
-The required mix:
+## The other sections
 
-- the most recent role (or the most relevant one, if it is a career change):
-  at least two differentiators, the first one leading;
-- earlier roles: mostly proofs of competence is fine;
-- the whole CV: at least four differentiators.
+**Hero.** Name and contact details from the files (ask if they are missing). The
+role line is a true headline in the posting's words, never a title the applicant
+can't defend or one above their level. A photo only if the files include one,
+the profile doesn't rule it out, and the market expects it (not the US, UK, Ireland, Canada, or Australia).
 
-If the files can't support four, don't dress proofs of competence up as
-differentiators. Write the honest bullets, note the gap in the plan, and say
-it in the delivery message.
+**Summary.** Why the applicant isn't the median applicant, in two or three
+sentences and at most 45 words, with no first person. First who they are in the
+role's terms: years worked out from the dates, domain, a scale or known name,
+the main keyword. Then the plan's differentiation vector. A **bold** Tone in the
+report swaps the two. Nothing the bullets don't prove, and no stock phrases
+("results-driven", "passionate", "proven track record").
 
-### Bullet anatomy
+**Jobs.**
 
-Follow the report's emphasis:
+- Title, employer, type, location, and dates exactly as in the files. Every job
+  shows its type (full-time, internship, apprenticeship, freelance): next to
+  others that do, a missing one gets guessed badly.
+- **Titles:** the official title stays, because reference checks confirm it.
+  When it hides the function ("Associate", "Analyst II"), add the function in
+  brackets: "Associate (Data Engineering)". The label names what the job was and
+  is the same on every CV, as in the profile; the hero's role line is what adapts
+  to the posting. Never a higher level, not when the
+  title already says it, and rarely for a traditional French company. Translate
+  a title only to its standard equivalent.
 
-- **Methods-led:** the method or approach, how it was validated, then the result
-  it produced. Name the technique precisely.
-- **Application-led:** what was built or run, with which tools, then how it
-  performed in use (scale, reliability, users, time to production).
-- **Results-led:** the outcome first (money, time, adoption, a decision), then a
-  few words on how.
+**Projects.** The title is the project's name and nothing else: no team size,
+school, or "master's thesis". Shared work shows in the verb.
 
-Follow the report's vocabulary:
+**Education.** Every degree, with its level in terms the job's country knows. A
+thesis or coursework line only when it proves something nothing else does.
 
-- **Specialist:** precise field terms, no explanations; a bullet may carry a
-  method, its validation, and a result.
-- **Standard:** common industry terms; one main idea per bullet, with a technical
-  detail or two.
-- **Plain:** short, readable by a non-specialist; translate technical terms into
-  what they achieved and keep only the tool names the posting names.
+**Skills.** Three groups: **Technical Stack**; a **domain group** named as the
+field names it ("Quantitative Methods", "MLOps"); **Languages**, with levels.
+The posting's keywords first, in its wording; nothing irrelevant to the role.
+Only skills the files show in use or the applicant confirmed in this chat; the
+plan notes which. Being in the posting, or only in an old CV, is not evidence.
 
-For every bullet:
+## Final review
 
-- Start with a strong past-tense verb (present tense for a current role). No
-  pronouns, no "responsible for".
-- Every bullet states a result: a number when the files have one, otherwise a
-  qualitative outcome (adopted by the team, replaced the manual process, used
-  in production). The method or stack is added per the emphasis above; when a
-  bullet must shrink, cut method detail before the result.
-- At most one subordinate clause. Two ideas make two bullets.
-- **Verbs:** no action verb more than twice in the whole CV, and never twice
-  within one entry. Plan the verbs before drafting.
-- **Attribution:** pick the verb by what the applicant actually did, using this
-  ladder, and when unsure, go one step down:
-  - Drove / Owned: the main driver, accountable for the outcome.
-  - Led: the main driver, with others doing part of the work under their
-    direction.
-  - Built / Shipped / Implemented: delivered the work themselves.
-  - Contributed to: one of several people behind the outcome.
-  - Supported: helped someone else who drove it.
-- One to two lines in the rendered PDF. Three lines only for the single most
-  important bullet. A last line holding one or two words wastes a line: reword
-  until it fits or fills.
-- Numbers only from the files or the applicant's answers, and only the kind the
-  report's quantification line asks for. Keep "about" (~) when the source is
-  approximate.
-- **Every number gets one comparator**, so it means something: a baseline
-  ("from 450 ms to 250 ms"), a scale ("across 12M daily requests"), or a time
-  window ("per day"). One is required, a second is optional, a third is
-  clutter. A bare number is weak; ask for the comparator in step 4 if the files
-  lack it, and drop the number if no comparator exists.
-- Scope words must also fit the report's level signals.
+`check_cv.py` covers what can be measured. These need judgment. Read the
+rendered page, not the .tex, and fix what fails before going on:
 
-### Keywords
-
-- Every keyword in the report's "Must appear" list goes into a bullet that
-  proves it, if the applicant has the evidence.
-- Use the posting's exact wording. An "Also written as" variant is fine when the
-  applicant's material uses it, but prefer the posting's term in at least one
-  place.
-- A keyword appears at most two or three times in the CV. Repetition beyond that
-  reads as stuffing and adds nothing for a parser.
-- Never add a keyword the applicant has no evidence for. The one exception: a
-  Must have or Nice to have keyword the files never mention, which the applicant
-  confirmed in the step 4 question. It goes in the skills section only, unless
-  they also described real work with it, which can then be a bullet.
-
-### Bold
-
-Recruiters skim a CV in seconds, mostly the start of each bullet. A few bold
-words give that skim something to land on. Bold lightly: too much bold cancels
-itself out and reads as keyword stuffing.
-
-- **What to bold:** the report's keywords where a bullet proves them (Must have
-  first, then the differentiators, then Nice to have), and key results
-  or numbers ("\textasciitilde 10 TB/day"). Bold the keyword or a short phrase
-  around it, at most about five words, never a whole clause.
-- **How much:**
-  - at most one bold phrase per bullet, and many bullets get none;
-  - about 6 to 10 on a one-page CV (up to about 14 on two pages);
-  - each keyword bolded once in the whole CV, at its strongest bullet;
-  - at most one or two in the summary.
-- **Where:** mostly in the first bullets of the most relevant entries. Little or
-  none in tangential entries. Never in the hero, headings, or the skills section
-  (it is already a keyword list).
-- **Register:** with Plain vocabulary, or a French or descriptive market, use
-  fewer (about 3 to 5).
-- **Only bold:** no italics, underlining, color, or highlighting inside bullets.
-- **The skim test:** read only the bold phrases, top to bottom. In about ten
-  seconds they should say why the applicant fits this role. If they read like a
-  list of tools, swap some for the results those tools produced.
-- In LaTeX: `\kw{...}`, never `\textbf`. The log line "Resume fit: N keywords"
-  gives the count to check against the limits. For the fewer-bold registers,
-  `\renewcommand{\keywordFont}{}` in the preamble turns every `\kw` to plain
-  text at once if even a few would be too many. Bold text is wider, so recompile and check the
-  page fit after adding it.
-
-## Education
-
-- Keep every degree, with the school, degree name, and dates as in the files.
-- Add a thesis, specialization, or coursework line only when it proves a
-  priority or must-have that nothing else on the CV covers, and the template
-  has room.
-
-## Skills
-
-- Exactly three groups, in this order:
-  1. **Technical Stack:** languages, tools, frameworks, platforms, in order of
-     relevance to the role; parenthetical sub-lists are fine for clusters
-     ("Python (pandas, NumPy)").
-  2. **A domain group** whose label a hiring manager in this field recognizes at
-     once, derived from the posting: for example "Quantitative Methods" for a
-     quant role, "Domain Expertise" for data science, "MLOps \& Reliability" for
-     a platform role.
-  3. **Languages:** spoken languages only, each with its level and any
-     certificate.
-- Label names short enough for the label column.
-- Inside each category, order by the report: the posting's Must have and Nice to
-  have skills the applicant has come first, in the posting's wording.
-- Drop skills that are irrelevant to this role and take space. Keep spoken
-  languages.
-- Only skills the applicant actually has: those the files show, plus those the
-  applicant confirmed when asked (step 4 of the skill).
-
-## Language
-
-Write the whole CV in the language the report names, including section titles
-and dates. For French: "Expérience professionnelle", "Formation", "Projets",
-"Compétences", and month names in French.
-
-## Final review against the report
-
-Before delivering, read the rendered page as the reader the report describes
-("who reads the CV first"):
-
-- Do the top third of the page and the first bullet of the latest role show the
-  top priorities?
-- Is the report's biggest risk avoided?
-- Does every must-have the applicant has appear in a bullet doing real work?
-- Are emphasis, vocabulary, and level consistent from top to bottom?
-- Does every skill in the skills section show up in a bullet, or at least in
-  the posting? A skill no bullet backs is weak; one irrelevant to the posting
-  is noise.
-- Are the verb, clause, comparator, and attribution rules met everywhere?
-- Does the bold pass the skim test, within the limits in "Bold"?
-- Does the summary's second sentence carry the differentiation vector, and does
-  a bullet below prove it?
-- Is the differentiator mix met (two in the most recent role, four in all), or
-  is the gap noted?
-- Do quantification and density match the report's calibration?
-- **Every number on the page** appears in the applicant's files or in their
-  answers in this chat, with the same meaning and comparator; "about" is kept
-  where the source is approximate. Check each one; remove any that doesn't.
+1. **The cold read,** on every bullet, and the padding test. Say in words what
+   came of the first bullet of the lead role; if you can't, it isn't the first
+   bullet, or it is missing its result.
+2. **The page:** is what the report foregrounds in the top half, and does what
+   it cuts take one or two bullets (the script prints where each entry sits)?
+   Name the report's biggest risk, and what a reader sees in the top half that
+   answers it. If nothing does, go back to the order before polishing.
+3. **The weakest bullet:** find it. It is often one written for a keyword, that
+   names a tool but no task or result. Would the CV be stronger without it? If so,
+   remove it and look again.
+4. **The expert's read:** as the most demanding specialist who will interview
+   the applicant, what would you doubt? A score on training data or with no
+   baseline; one significant result out of many tests, told as a finding; data
+   collected by getting around a site's blocks. Fix it from the files or drop
+   it. An honest point that will still raise a question, such as a key skill
+   the applicant confirmed but no bullet shows, stays and goes in the plan
+   under "Expect to be asked".
+5. **The native read:** would a professional in the job's country write it this
+   way, and understand every term (`language-conventions.md`)?
+6. **The truth:** every number, skill, scope word, and client name traces to the
+   files or to an answer, with the same meaning. Remove any that doesn't.
+   The summary rests only on what the plan calls strong, and a skill confirmed
+   with no work behind it appears only in the skills section.
