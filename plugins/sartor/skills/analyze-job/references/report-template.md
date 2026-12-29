@@ -64,7 +64,7 @@ stated; the emphasis and wording section gives the reasoning behind them.
 - **Vocabulary:** Specialist, Standard, or Plain, with the confidence, and how
   technical the wording can be.
 - **Calibration:** CV language and market; quantification (heavy, moderate, or
-  light, and what kind of numbers); density (telegraphic, medium, or fuller
+  light, and what kind of numbers); density (medium-high, medium, or fuller
   sentences).
 - **Must appear in a bullet doing real work:** the 3-5 items, in words, with
   their K or P IDs.
@@ -95,13 +95,19 @@ exactly these columns, which build-cv's check script reads:
 ```
 
 - **Keyword:** one hard skill per row (tool, language, method, standard, domain
-  technique). Leave out generic tools every candidate has (Office, Git) unless
+  technique), including any topic the posting names as a plus, however soft it
+  sounds. Also include the domain phrases the posting repeats, even when they
+  aren't a tool: who the work is for and what kind of work it is
+  ("quantitative researchers", "clinical trials"). A specialist reader looks
+  for them first. Leave out generic tools every candidate has (Office, Git) unless
   the posting names them.
 - **Priority:** **Must have** (required), **Nice to have** (preferred, a plus),
   or **Expected** (not stated, but every such role needs it; inferred, high
   confidence only).
 - **Evidence:** a few words on where and how strongly the posting says it; for
   Expected, "(inferred)" and why.
+- **Keyword wording:** exactly as the posting writes it, in the posting's
+  language; an English term in a non-English posting stays in English.
 - **Also written as:** other wordings the CV can use (synonyms, older or newer
   names, the posting's variants); "-" if none. An alternative the posting
   offers ("pandas or Polars") goes here, not in its own row.

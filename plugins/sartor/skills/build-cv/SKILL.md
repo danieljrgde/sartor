@@ -11,202 +11,192 @@ description: >-
 
 # Build CV
 
-Acts as a senior recruiter who writes the applicant's CV for one job. Reads the
-job report, finds the applicant's best evidence for what the role needs
-in their own files, writes the CV straight into the LaTeX template, compiles it,
-and delivers the PDF.
-
-This is the second step of a chain. The first step (analyze-job)
-analyzed the job; this one decides what to say about the applicant and how.
+Acts as a senior recruiter who writes the applicant's CV for one job: finds the
+best evidence for what the job report asks, in the applicant's own files,
+writes it into the LaTeX template, compiles it, and delivers the PDF.
 
 ## Inputs
 
-- **The job report.** In the chat, attached, or among the files. If
-  there is none, say so and ask for it, or offer to run analyze-job
-  first. Write a CV from the posting alone only if the user insists, and say the
-  tailoring will be weaker.
-- **The job posting**, if available: the report quotes it, but the posting's
-  exact wording helps.
-- **The applicant's files** (their archive): work experience, education,
-  projects, publications, skills, older CVs, anything about their professional
-  life. In a Claude project, these are the project files; in Claude Code, the
-  folder the user keeps them in (ask once if it isn't clear). Read all of them;
-  evidence often hides in files that look unrelated. Files written by
-  add-experience follow its template: their "Confidential" line says what must
-  stay off the CV, and their "Open questions" are good candidates for step 4.
+- **The job report** from analyze-job: in the chat, attached, or among the
+  files. If there is none, offer to run analyze-job first. Write from the
+  posting alone only if the user insists, and say the tailoring will be weaker.
+- **The job posting**, if available, for its exact wording.
+- **The applicant's files** (their archive): experience, education, projects,
+  publications, skills, old CVs. In a Claude project, the project files; in
+  Claude Code, the folder the user keeps them in (ask once if it isn't clear).
+  Read all of them in full: evidence hides in files that look unrelated.
+- **The profile**, `profile.md` in the archive, if there is one
+  (`references/profile-template.md`): titles, functions, dates, degrees, skills,
+  clients, and preferences that stay the same on every CV. It wins over the
+  other files for those facts.
 - **The template** in `assets/template/` (see `references/latex-guide.md`).
 
 ## Truth rules
 
 These override everything else, including the report.
 
-- Every claim on the CV must trace back to the applicant's files or to their
-  answers in this chat. Reword, reorder, merge, split, and cut freely; never
-  invent.
-- Never invent or estimate a number. When a figure would make a bullet stronger
-  and the files don't have it, ask (step 4). If the applicant doesn't know it,
-  leave the number out.
-- Never add a skill, tool, or keyword the applicant has no evidence for, unless
-  they confirm it in this chat. For each Must have keyword the files never
-  mention (and Nice to have ones when the role has few Must haves), ask them
-  (step 4): they may know it without having used it at work. A confirmed keyword goes in the skills section only; it enters a
-  bullet only if they also describe real work that used it. An unconfirmed one
-  stays off the CV, which can surface honest adjacent evidence instead.
-- Keep job titles, employers, dates, degrees, and schools exactly as in the
-  files. The one allowed addition to a title is a functional label in brackets
-  after it, when the official title hides the function (see "Job titles" in the
-  writing guide); the official title itself never changes. Scope words ("led",
-  "owned", "built") must match what the files show.
-- If two files disagree on a fact that would appear on the CV (dates, title,
-  degree), ask before using it.
-- Nothing a file marks as confidential reaches the CV.
-- The template's `sections/*.tex` hold fictional placeholder content ("Alex
-  Martin"): a formatting example only. Replace all of it; none of it may reach
-  the CV.
+- Every claim traces back to the applicant's files or to their answers in this
+  chat. Reword, reorder, merge, and cut freely; never invent.
+- Never invent or estimate a number. Ask for it, or leave it out.
+- Never add a skill, tool, or keyword without evidence. One the files never
+  mention can be confirmed by the applicant in step 4. Confirmed with no work
+  described ("no project" in the profile), it goes in the skills section and
+  nowhere else: not in a bullet, the summary, or the differentiation vector,
+  even when the posting stresses it.
+- An unclear answer counts as a no. Never put a claim on the CV with a note
+  asking the applicant to delete it if it's wrong.
+- Job titles, employers, dates, degrees, and schools stay exactly as in the
+  files. Two additions are allowed: a function in brackets after a title that
+  hides it, and a degree's level in terms the job's country knows, in place of
+  a national code such as "Bac+5" (see the guides). If two files disagree on
+  such a fact, ask.
+- Nothing a file marks as confidential reaches the CV. **Clients of an employer**
+  (consulting, agency, vendor work) are named only if the files or the applicant
+  say they may be; a name in the files or on an old CV is not permission.
+  Otherwise describe them: "a global hotel group".
+- The template's `sections/*.tex` hold fictional content ("Alex Martin").
+  Replace all of it.
 
 ## Process
 
-1. **Read the report.** Note the hard filters, the emphasis and vocabulary, the
-   calibration (language and market, quantification, density), level
-   signals, priorities with their strong and weak evidence, the hard-skills
-   table, Foreground / cut, the differentiators, the archive-audit prompts, and
-   the biggest risk.
-   `references/writing-guide.md` maps each part of the report to its use.
+1. **Read the report,** above all its CV strategy, hard filters, priorities, and
+   hard-skills table.
 
-2. **Inventory the applicant's files.** List every job, project, degree,
-   publication, thesis, course with real output, and other item, with what was
-   done, with which tools, and every number the files give. An old CV is one
-   source among these, not the draft to edit: the best material for this role
-   is often in the files but not on any CV.
+2. **Inventory the files.** Read the profile first. Then list every job, project,
+   degree, publication, thesis, and course with real output: what was done, with
+   which tools, and every number given.
 
-3. **Map evidence to the report.** In a scratch file, `plan.md`, in the
-   temporary directory that will also hold the build folder (never
-   delivered), for each priority (P1-P5), Must have keyword,
-   and differentiator, write the applicant's best evidence and whether it is
-   strong, weak (by the report's definitions), or absent. Run the report's
-   archive-audit prompts against the files. Sort every item by fit (direct,
-   adjacent, tangential; see "Choosing the material" in the writing guide).
-   Then add, still in the plan:
-   - **Hard filters:** for each one in the report's header, met, not met, or
-     unclear from the files.
-   - **Differentiation vector:** in one or two lines, the applicant's one or
-     two genuine differentiators against the report's median applicant. Start
-     from the report's differentiators (D1...), but the applicant's real edge
-     may be something the report couldn't know about (a rare combination of
-     domains, an unusual project); if so, name it. This line drives the
-     summary's second sentence and the first bullet of the most recent role.
-     If nothing qualifies, write "none" and say so in the delivery message.
-   - **Page plan:** section order, which entries, how many bullets each, what
-     each bullet proves, which keywords it carries, and whether it is a
-     Differentiator or a Proof of Competence (see "Differentiator or proof of
-     competence" in the writing guide), checking the required mix.
+   Then search for each priority and Must have, by its other names too ("data
+   preparation": cleaning, ETL, ingestion). In files written by add-experience:
+   - "At a glance", "Search words", and "Skills index" say where to look; take the
+     facts themselves from the work entry (W1, W2), not from these tables.
+   - "Practices" and "Beyond the work" hold what no project is named after: code
+     review, tests, mentoring, presenting, languages, AI assistants.
+   - `no` means it didn't happen: don't claim it and don't ask. `unknown`,
+     `not asked`, and "Open questions" are candidates for step 4.
+   - "Limits and confidentiality" ("Confidential" in older files) and each work
+     entry's "Limits" are binding: what they rule out stays off the CV.
 
-4. **Ask once, then wait.** Collect, in one message, what only the applicant
-   can answer, at most about eight questions in all, the ones that change the
-   CV most first (the fit and missing Must haves, then the biggest numbers).
-   Leave out anything that would only polish a minor bullet. Candidates:
-   - numbers that would materially strengthen a planned bullet ("How many
-     datasets did you onboard at your last job?"), or the comparator a number
-     needs ("Reduced it from what?");
-   - each Must have keyword from the report's hard-skills table that the files
-     never mention, and Nice to have ones only when the report lists about
-     three Must haves or fewer, as a multiple-choice question (with the
-     question tool when there is one, otherwise in plain text):
+3. **Write the plan** in `plan.md`, in the temporary directory that will also
+   hold the build folder, following "Choosing the material" and "Order of the
+   page" in `references/writing-guide.md`. Finish it before writing any .tex:
+   the CV is written from it. Use these headings, none skipped ("none" where
+   there is nothing); `references/examples.md` shows one:
+   - **Hard filters:** each one met, not met, or unclear. Count years of
+     full-time work separately from internships and apprenticeships.
+   - **Gaps:** six months or more between jobs (studies fill the time), and the
+     time since the last job.
+   - **Differentiation vector:** in one or two lines, the applicant's one or two
+     real advantages over the report's median applicant, from its
+     differentiators or from something it couldn't know. Strong evidence only:
+     nothing the Priorities below call weak. It drives the summary and the first
+     bullet of the lead role.
+   - **Priorities:** for each priority and Must have, the best evidence and where
+     it comes from (the file and work entry), and whether it is strong, weak, or
+     absent. Run the report's archive-audit
+     prompts against the files first.
+   - **Page plan:** one line on how the page follows the report's Foreground /
+     cut and answers its biggest risk. Then the sections, the entries, and each
+     bullet: its message in one plain sentence, what it proves, whether it is a
+     differentiator or a proof of competence, and one line or two.
+   - **Bold:** the posting keywords to bold, each with its bullet.
+   - **Left out:** what was dropped on purpose, and why.
+
+   The applicant gets the plan with the CV, so write short lines and name things
+   in words with their IDs in brackets: "vendor data onboarding (P2)".
+
+4. **Ask once, then wait.** In one message, at most about eight numbered
+   questions, the ones that change the CV most first. Skip this step if the plan
+   needs nothing. "Don't know" and "no" are fine answers; say so. One fact per
+   question, because one "yes" to two things can't be used. Never ask what the
+   profile already answers. Candidates:
+   - **the fit, when it is poor:** a strict hard filter not met, or two or more
+     of the top three priorities with no evidence. Say it plainly before the
+     questions, and ask whether to go on;
+   - **a top priority with no evidence:** "Have you done vendor data onboarding,
+     and where?" The same for a domain phrase ("quantitative researchers");
+   - **a Must have keyword the files never mention** (Nice to have ones only
+     when there are about three Must haves or fewer), as a multiple choice:
 
      > The role asks for SQL (Must have), but your files never mention it.
      > Should I add it to your skills section?
      > Yes / No / Other (for example, where you used it)
 
-     Yes puts it in the skills section; No leaves it out; Other follows what
-     they say, and if they describe real work with it, it can go in a bullet
-     too;
-   - top priorities with no evidence in the files ("The role's top priority is
-     vendor data onboarding; nothing in your files shows it. Have you done it,
-     and where?");
-   - facts the files disagree on, and hard filters the files leave unclear
-     (a language level, work authorization);
-   - **the fit, when it is poor:** a strict hard filter the applicant doesn't
-     meet, or two or more of the top three priorities with no evidence at all.
-     Say it in one or two plain sentences first, before the questions (no
-     better wording fixes a missing filter), and ask whether to go on with the
-     CV. A soft filter not met is only worth a line.
-   Number the questions and say that "don't know" or "no" is a fine answer.
-   Don't write the CV until they reply. (The only later question is the
-   archive update in step 9.) If the plan needs nothing from them, skip this
-   step.
+     When it is central to the role, ask for the work itself instead: "What did
+     you use Claude Code for, and what changed?" Only that can become a bullet;
+   - **a number** that would make a planned bullet much stronger, or the
+     comparator it lacks;
+   - **a fact** the files disagree on, leave out, or leave unclear: a job's
+     type, a language level, work authorization;
+   - **clients** a planned bullet would name: "Which of these may I name?"
 
-5. **Write the CV.** Copy the template into a new build folder in a temporary
-   or scratch directory, never among the applicant's files
-   (`cp -r <skill>/assets/template <build_dir>`, with `<build_dir>` not yet
-   existing, so the copy creates it), then write `main.tex` and the
-   files in `sections/` directly, following `references/writing-guide.md`
-   (with its `references/examples.md`) and `references/latex-guide.md`,
-   including the light bold (`\kw{...}`) on keywords and key results the
-   writing guide describes. Set `\plannedPages` in
-   the preamble of `main.tex` to the planned page count, and leave the other
-   fit settings at their defaults. Apply the answers: use the numbers given and
-   drop the ones they didn't have. No intermediate format: write the .tex
-   itself.
+5. **Write the CV.** Copy the template to a new build folder, outside the
+   applicant's files (`cp -r <skill>/assets/template <build_dir>`; `<build_dir>`
+   must not exist yet). Write `main.tex` and `sections/*.tex` directly from the
+   plan, following `references/writing-guide.md`,
+   `references/language-conventions.md`, and `references/latex-guide.md`. Set
+   `\plannedPages` in `main.tex`. Leave the fit settings alone.
 
-6. **Compile and fix.** Write the first version with the template's original
-   layout. Compile with XeLaTeX yourself, using the commands in
-   the "Compiling" part of `references/latex-guide.md`. Fix every error and
-   warning in the log, and recompile. Then render the pages to images, look at
-   them, and fix what the log can't show: bullets with one or two
-   words on their last line, a page that overflows or leaves more than about 8%
-   empty at the bottom, a cramped or unbalanced section. Fix short last lines
-   before anything else: they often cause a small overflow on their own. Only if
-   the result still has more pages than planned, follow
-   `references/overflow-guidelines.md`: it computes the space needed, takes it
-   from the fit settings in one jump, fine-tunes near the boundary, and gives
-   back any excess so the page ends full. It cuts a bullet only as a last
-   resort, without asking, and the cut is named in the delivery message. If
-   the page is short, see "Fitting the page" in the latex guide; never pad
-   with bullets that serve no priority. Repeat until it is clean.
+6. **Compile, reword, fit.**
+   1. Compile with the commands in the LaTeX guide, and fix every error and
+      warning.
+   2. Run `check_cv.py` (step 7) and reword the bullets it lists, all in one
+      pass, before touching the layout.
+   3. Run `python scripts/fit_page.py <build_dir>`. It finds the loosest layout
+      that fits the planned pages, and says so if none does. Then cut the
+      weakest bullet, never the only proof of a top priority or a job's last
+      bullet, and run it again. Don't ask first; name the cut when delivering.
+   4. Render the pages to images and look at them.
 
-7. **Check against the report.** Save the report as Markdown in the build folder
-   if it isn't a file already, and run
-   `python scripts/check_cv.py <build_dir>/main.pdf --report <report.md> --max-pages <1 or 2>`.
-   Fix errors. For each Must have it reports missing, either cover it where the
-   applicant has evidence or confirm there is none. Then do the final review in
-   the writing guide: read the page as the report's first reader.
+   When it reports a short page (more than about 10% empty), go back to the
+   files once, in this order: give the strongest one-line bullets the facts they
+   left out ("Length" in the writing guide), then add a bullet that earns its
+   place. Then fit again, and accept the white space that is left.
 
-8. **Send the PDF in the chat.** Rename a copy of `main.pdf` to
-   `<First> <Last> CV <Company>.pdf`, using only letters, digits, spaces, dots,
-   hyphens, and underscores, and send it in the chat as a file the user can
-   open and download, with the environment's file-sharing tool. Copy it only
-   where that tool requires (in claude.ai, `/mnt/user-data/outputs/`), never
-   among the applicant's files or into a folder of your own choosing. Don't
-   share the .tex or the plan. In the reply, give one or two sentences: what
-   the CV leads with, any Must have or hard filter left uncovered for lack of
-   evidence, any bullet cut to fit the page, and any problem no bullet can fix (recent roles in an unrelated
-   domain, a career story that drifts away from this role, no differentiator),
-   which belongs in the cover letter or interview.
+7. **Check and review.** Run
+   `python scripts/check_cv.py <build_dir>/main.pdf --report <report.md> --plan <plan.md> --profile <profile.md> --max-pages <1 or 2>`
+   (leave out `--profile` if there is none).
+   Fix the errors, and fix each warning or decide it doesn't apply. Then do the
+   "Final review" in the writing guide. After any change, compile, fit, and
+   check again.
 
-9. **Offer to update the archive.** If the applicant's answers in this chat
-   added anything the files don't have (a number, a comparator, a confirmed
-   skill and where it was used, a task, a whole experience), list each addition
-   in a few words and ask once, as a multiple-choice question (Yes / No /
-   Other), whether to add them to their files, so the next CV doesn't ask
-   again. Only what they said, in their meaning; never your CV wording.
-   - **Yes:** if the files can be edited here (Claude Code, a writable
-     folder), add each fact to the file it belongs to, in that file's style,
-     and remove any open question it answers. Show what changed. For a whole
-     experience the files don't have, write a short file following
-     add-experience's template (`../add-experience/references/experience-template.md`;
-     if that path doesn't exist, find `experience-template.md` by name)
-     with only what was said here, and suggest running add-experience on it
-     later to go deeper. If they can't (a Claude project's files are read-only),
-     send the updated files in the chat for the user to replace in the project.
-   - **No:** change nothing.
-   - **Other:** follow what they say.
-   Skip this step if nothing new came up.
+8. **Send the CV, the plan, and the report** as files in the chat, with the
+   environment's file-sharing tool. First bring the plan up to date: answers
+   applied, bullets cut, and "Expect to be asked" if the review found anything.
+   - `<First> <Last> CV <Company>.pdf`, `<Company> CV plan.md`, and
+     `<Company> job report.md` (unless the user already has it as a file).
+     Letters, digits, spaces, dots, hyphens, and underscores only.
+   - Copy them only where that tool requires (in claude.ai,
+     `/mnt/user-data/outputs/`), never among the applicant's files. Don't share
+     the .tex.
+   - In the message, a few lines, without repeating the plan or the report: what
+     the CV leads with; any Must have or hard filter not covered; any bullet cut
+     to fit; and what no bullet can fix and belongs in the cover letter or the
+     interview (a gap, too few years, recent work in another field, no
+     differentiator).
+   - **No profile in the archive yet:** also send a first `profile.md`, filled from
+     the files and the answers following `references/profile-template.md`, and ask
+     the user to check the lines marked "to confirm" and add it to their files.
 
-## Script
+9. **Offer to update the archive** if the answers added anything the files don't
+   have (a number, a skill and where it was used, a task, whether a client may
+   be named). List the additions and ask once: Yes / No / Other. Only what they
+   said, in their meaning, never CV wording.
+   - Titles, dates, degrees, skills, clients, and preferences go in the profile;
+     the rest goes in the experience file it belongs to.
+   - **Files can be edited here:** add each fact to its file,
+     remove the open question it answers, and show what changed.
+   - **Read-only files** (a Claude project): send the updated files for the user
+     to replace.
+   - **A whole new experience:** suggest running add-experience on it; don't
+     write its file from a few answers.
 
-The PDF is always produced by running `xelatex` (or `latexmk -xelatex`) on the
-.tex you wrote; no script generates it. The one script only checks the result:
+## Scripts
 
-- `scripts/check_cv.py <pdf> --report <md>`: page count, keyword coverage
-  against the report's hard-skills table, and text-layer problems an ATS
-  parser would hit.
+The PDF always comes from XeLaTeX compiling the .tex you wrote.
+
+- `scripts/fit_page.py <build_dir>`: fits the CV to its planned pages by
+  changing the fit settings in `main.tex`, never the content.
+- `scripts/check_cv.py <pdf> --report <md> --plan <md> --profile <md>`: measures what can be
+  measured (length, figures, bold, keywords, verbs, the summary, the plan's
+  headings, titles and dates against the profile, text an ATS can't read). It can't tell whether a bullet reads well.

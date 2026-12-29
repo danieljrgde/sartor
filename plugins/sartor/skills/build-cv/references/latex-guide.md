@@ -4,7 +4,7 @@ The template lives in `assets/template/`. It is a one-column, ATS-friendly
 résumé class compiled with XeLaTeX. Write content only in `main.tex` and
 `sections/*.tex`. Never edit `resume.cls`, `components/`, or `theme/`. The
 sizes that decide how much fits on a page are **fit settings**, overridden only
-in the preamble of `main.tex` (see "Fit settings").
+by `scripts/fit_page.py` (see "Fit settings").
 
 The files in `sections/` hold fictional placeholder content ("Alex Martin").
 They show how each macro is used; replace every line. All content comes from the
@@ -12,7 +12,7 @@ applicant's files and answers.
 
 ## Files
 
-- `main.tex`: the document. Its preamble holds the fit-setting overrides; its
+- `main.tex`: the document. Its preamble holds `\plannedPages` and the fit; its
   body lists the sections with `\input`, in order. Reorder or remove `\input` lines
   to change the section order.
 - `sections/hero.tex`: name, role line, photo, contacts.
@@ -47,7 +47,7 @@ applicant's files and answers.
 
 \Skill{Technical Stack}{Python (pandas, NumPy), SQL, Git.}
 
-\kw{data-quality monitoring}   % a keyword in bold, inside a bullet or the summary
+\kw{data quality}   % a keyword of the posting in bold, inside a bullet
 ```
 
 - Optional keys can be left out: `company`, `type`, `location` (Job), `link`
@@ -55,30 +55,28 @@ applicant's files and answers.
 - The summary is a plain paragraph inside `{\bodyFont ... \par}`, as in the
   sample.
 - Dates use the sample's style: "Mar 2025 - Mar 2026", "2020 - 2022".
-- Bold keywords and key results with `\kw{...}`, never `\textbf`: the template
+- Bold the posting's keywords with `\kw{...}`, never `\textbf`: the template
   counts them in the log, and `\renewcommand{\keywordFont}{}` in the preamble
   turns them all to plain text at once.
 
 ## Fit settings
 
-Every size that decides how much fits on a page is defined in one place,
-`theme/settings.tex`, with its default, minimum, and step: the margins, the
-body and entry line heights, the gaps around sections, entries, bullets, and
-the banner, and the banner height. Override them in the preamble of `main.tex`:
+The sizes that decide how much fits on a page (margins, line heights, gaps, the
+banner) are in `theme/settings.tex`, each with its default, minimum, and step.
+`scripts/fit_page.py` sets them in the preamble of `main.tex`, between two marker
+lines; don't set them by hand. Only `\plannedPages` is yours to set, before the
+first compile:
 
 ```latex
-\renewcommand{\plannedPages}{1}       % 1 or 2: the fit report checks it
-\setlength{\pageMarginX}{17bp}        % only when the overflow guidelines say so
+\renewcommand{\plannedPages}{1}       % 1 or 2
 ```
 
-Set `\plannedPages` before the first compile and leave the rest at their
-defaults. A value below a setting's minimum is raised to it, with a warning.
-Never call `\geometry` or redefine the font commands directly.
+Never call `\geometry`, change a font or its size, or redefine colors.
 
 ## Pitfalls
 
 - **Commas and equals signs inside a key's value need braces**, because the keys
-  are comma-separated: `location={Paris, FR}`, `name={M2 (Bac+5), Finance}`.
+  are comma-separated: `location={Paris, FR}`, `name={M2 (Master's), Finance}`.
 - **Escape special characters** in text: `\&`, `\%`, `\$`, `\#`, `\_`, `\{`, `\}`.
   Use `\textasciitilde` for ~ ("\textasciitilde 2M"), `\textasciicircum` for ^,
   and `\textbackslash` for \. In URLs inside `link=...`, `%`, `#`, and `_` need
@@ -141,7 +139,8 @@ grep 'Resume fit' main.log                          # pages vs plan, free space 
 pdftoppm -png -r 110 main.pdf preview               # preview-1.png, ...: look at every page
 ```
 
-The template reports its own fit at the end of every run:
+The template reports its own fit at the end of every run, which `fit_page.py`
+reads:
 
 ```
 Resume fit: 1 page(s), 1 planned
@@ -164,30 +163,7 @@ line, sometimes mid-word.
 - **"Skill category wider than \skillLabelWidth"**: shorten the category name.
 - **Overfull line**: a long unbreakable word or URL; reword or shorten.
 - **Missing character**: a glyph the font lacks; replace the character.
-- **"The CV runs to N pages, but M are planned"**: follow the overflow
-  guidelines.
-- **"\<setting> is below its minimum"**: the value was raised to the minimum;
-  that setting can't tighten further.
+- **"The CV runs to N pages, but M are planned"**: reword the short last lines,
+  then run `scripts/fit_page.py`.
 - **Compilation error**: read the error lines in `main.log`; most are an
   unescaped special character or a comma inside an unbraced key value.
-
-## Fitting the page
-
-**When the CV runs over its planned pages**, follow
-`references/overflow-guidelines.md`: compute the space needed, take it from
-the fit settings in one jump, fine-tune step by step, and cut content only if
-that isn't enough. Never change font sizes, colors, or fonts.
-
-**When the page is short** instead, add content first: the next most relevant
-bullet, project, or detail the applicant's files support. Never pad with
-material that serves no priority. If relevant material runs out and the page
-still has more than about two lines free at the bottom ("Resume fit: free"),
-spread what is there with modest settings:
-
-```latex
-\setlength{\bulletGap}{1.5bp}        % up to 2bp
-\setlength{\sectionTopGap}{7bp}      % up to 8bp
-\setlength{\entryBottomGap}{4.5bp}   % up to 5bp
-```
-
-Never increase the font size to fill a page.

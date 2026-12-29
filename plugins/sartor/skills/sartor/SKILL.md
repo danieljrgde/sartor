@@ -57,9 +57,10 @@ the skill by name; if neither works, tell the user that skill isn't installed.
 3. **Get and read the posting.** Follow analyze-job steps 1 and 2.
 
 4. **Write the report.** Follow analyze-job steps 3 to 5, and replace step 6
-   (Deliver): don't publish the report and don't end the turn. Save it to `<work>/report.md`, tell the user in one line the
-   emphasis and vocabulary and the most important takeaway, and mention that
-   the full report is available if they want it. Then go straight on.
+   (Deliver): don't publish the report yet and don't end the turn. Save it to
+   `<work>/report.md`, tell the user in one line the emphasis and vocabulary
+   and the most important takeaway, and say the full report comes with the
+   CV. Then go straight on.
 
 5. **Build the CV.** Follow build-cv from step 1, with these changes:
    - The report is `<work>/report.md`; the posting is the one from step 3.
@@ -68,34 +69,18 @@ the skill by name; if neither works, tell the user that skill isn't installed.
    - Step 4 (ask once, then wait) is the run's single round of questions,
      including the fit warning when a strict hard filter isn't met. Put
      everything only the applicant can answer in that one message.
-   - Step 7: the report is already a file; pass `<work>/report.md` to the
-     check script.
-   - Step 8: send the PDF in the chat as build-cv says. The closing message is
-     the one in "Delivery" below.
-   - Step 9 (offer to update the archive) runs as written.
-
-6. **If the user wants the report**, at any point, send `<work>/report.md` in
-   the chat as a file.
-
-## Delivery
-
-One short message with the PDF:
-
-- what the CV leads with, and the emphasis and vocabulary it was written to;
-- any Must have or strict hard filter left uncovered for lack of evidence;
-- any bullet cut to fit the page, so the user can ask for it back;
-- any problem no bullet can fix (recent roles in an unrelated domain, a career
-  story that drifts away from this role, no differentiator), which belongs in
-  the cover letter or interview;
-- then build-cv's step 9 question, if it applies.
-
-Don't repeat the report or the CV.
+   - Step 7: the report and the plan are already files; pass both to the check
+     script.
+   - Step 8 (send) and step 9 (update the archive) run as written. The report
+     hasn't been shared yet, so it goes with the CV and the plan.
 
 ## Changes after delivery
 
 If the user asks for changes to the CV ("make it shorter", "lead with the
 thesis", "drop the projects"), edit the `.tex` in `<work>/cv/`, then
-recompile, check, and send the new PDF, following build-cv steps 6 to 8. Keep
+compile, fit, and check following build-cv steps 6 and 7, and send the new PDF.
+Send the plan again only if the change altered it (a bullet cut, added, or
+moved to another entry), updated first; the report doesn't change. Keep
 build-cv's truth rules: a change can reorder, reword, or cut, never invent.
-If the work folder is gone (a new session), rebuild from the report if it is
-in the chat, or start the chain again.
+If the work folder is gone (a new session), rebuild from the report and plan
+files in the chat, or start the chain again.

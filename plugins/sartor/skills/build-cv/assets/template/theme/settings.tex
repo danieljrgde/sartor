@@ -1,12 +1,12 @@
 % Fit settings: every size that decides how much fits on a page, in one place.
 %
-% Change them in the preamble of main.tex, never here:
-%   \setlength{\pageMarginX}{17bp}
-%   \renewcommand{\plannedPages}{2}
+% Change them in the preamble of main.tex, never here. scripts/fit_page.py does
+% it, and reads the default, minimum, and step of each setting from the lines
+% below: keep their format.
 %
 % The minimum is enforced: a smaller value is raised to it and a
-% "Class resume Warning" is logged. The step is how far the overflow
-% guidelines move a setting at a time.
+% "Class resume Warning" is logged. The step is how far fit_page.py moves a
+% setting at a time.
 
 \RequirePackage{etoolbox}
 
